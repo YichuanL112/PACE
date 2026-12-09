@@ -1,0 +1,5 @@
+# Yelp: local interaction table + item metadata JSON
+metadata: sentence
+split: leave_one_out
+interactions_path: ~
+item_meta_path: ~

@@ -1,0 +1,18 @@
+# Exact versions used for the paper experiments.
+# Python 3.12, CUDA 12.8, single NVIDIA RTX 5090 (32GB).
+#
+# Install the CUDA 12.8 build of PyTorch first if pip would otherwise pick another build:
+#   pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cu128
+
+torch==2.8.0
+transformers==4.56.1
+accelerate==1.10.1
+datasets==3.6.0
+sentence-transformers==5.1.0
+faiss-cpu==1.12.0
+numpy==2.2.6
+scikit-learn==1.7.1
+PyYAML==6.0.2
+requests==2.34.2
+tensorboard==2.20.0
+tqdm==4.67.1

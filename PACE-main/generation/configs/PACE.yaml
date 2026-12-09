@@ -1,0 +1,78 @@
+# PACE (Prefix-Aware Coarse-to-fine Enhanced recommendation)
+#
+# All PACE mechanisms are permanently enabled in the code.
+# The config only exposes tunable hyperparameters used by the submission package.
+
+# ---- Optimisation -------------------------------------------------------
+lr: 0.003             # Beauty=3e-3, Sports=5e-3, Toys=2e-3
+weight_decay: 0.05
+warmup_steps: 10000
+dropout_rate: 0.10
+
+# ---- Dataset ------------------------------------------------------------
+metadata: sentence
+sent_emb_model: sentence-transformers/sentence-t5-base
+sent_emb_dim: 768
+sent_emb_pca: 192
+sent_emb_batch_size: 512
+
+# ---- Semantic ID tokenizer ----------------------------------------------
+vq_method: opq
+faiss_omp_num_threads: 32
+vq_n_codebooks: 3
+vq_codebook_size: 256
+vq_permutation: 0
+
+# ---- RQ-VAE tokenizer ----------------------------------------------------
+rqvae_hidden_sizes: [2048,1024,512,256,128]
+rqvae_dropout: 0.0
+rqvae_lr: 0.001
+rqvae_batch_size: 2048
+rqvae_epoch: 10000
+rqvae_beta: 0.25
+rqvae_verbose: 500
+kmeans_iters: 100
+sk_iters: 50
+
+# ---- T5 backbone --------------------------------------------------------
+num_layers: 4
+num_decoder_layers: 4
+d_model: 128
+d_ff: 1024
+num_heads: 6
+d_kv: 64
+activation_function: "relu"
+feed_forward_proj: "relu"
+
+# ---- Training -----------------------------------------------------------
+train_batch_size: 256
+eval_batch_size: 32
+epochs: 200
+patience: 20
+eval_interval: 10
+
+# ---- Inference ----------------------------------------------------------
+num_beams: 50
+max_item_seq_len: 20
+n_user_tokens: 1
+
+# ---- PACE hyperparameters (dataset-dependent; align with the accompanying paper)
+seen_route_recent_window: 5     # Beauty=1, Sports=5, Toys=5
+
+# Route injection
+max_summary_inject_scale: 0.35
+route_dropout_prob: 0.10
+
+# Prefix refinement
+max_c2_bias_scale: 0.35
+conflict_suppress_scale: 0.50
+
+# Visibility modulation
+visibility_summary_scale: 0.50
+visibility_context_scale: 0.50     # Toys=0.40
+visibility_role_scale: 0.65
+visibility_local_boost: 0.35
+
+# Loss reweighting
+same_c1_loss_match_boost: 1.0
+same_c1_loss_dual_match_boost: 0.5

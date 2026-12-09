@@ -1,0 +1,4 @@
+# Amazon Reviews 2014 (5-core) categories
+category: Beauty   # Beauty / Sports_and_Outdoors / Toys_and_Games
+metadata: sentence # sentence / none
+split: leave_one_out
