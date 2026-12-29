@@ -2,7 +2,7 @@
 
 This repository provides the code for PACE described in our AAAI'27 paper "Prefix-Aware Coarse-to-Fine Enhancements for Generative Recommendation".
 
-Generative recommenders with hierarchical semantic IDs often assume that a better (lower-collision) codebook leads to better recommendations. We find that, under a lightweight generator, collision statistics alone do not determine top-k quality. PACE is a generator-side framework: **Dual-Route Coarse Prompting (DRCP)** exposes a history-grounded and a transition-backed coarse-route hypothesis to the encoder, and **Ambiguity-Aware Prefix Refinement (AAPR)** applies a bounded, route-conditioned correction at the `c1 -> c2` decoding step.
+Generative recommenders with hierarchical semantic IDs often assume that a better (lower-collision) codebook leads to better recommendations. We find that, under a lightweight generator, collision statistics alone do not determine top-k quality. PACE is a generator-side framework: **Dual-Route Coarse Prompting (DRCP)** exposes a history-grounded and a transition-backed coarse-route hypothesis to the encoder, and **Ambiguity-Aware Prefix Refinement (AAPR)** applies a bounded, route-conditioned correction at the `c1 -> c2` decoding step. The code implementation preserves the core innovation of the work.
 
 ## Citing this work
 
